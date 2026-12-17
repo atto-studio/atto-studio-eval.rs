@@ -16,6 +16,14 @@ Measures task outcomes separately from model claims.
 - Tool correctness, cost and latency metrics
 - Reproducible scoring and evidence receipts
 
+## Security and correctness requirements
+
+Separate model quality from harness correctness; prevent fixture leakage, record seeds and provider versions, and redact private source.
+
+## Qualification criteria
+
+Run known positive and negative fixtures; verify scoring reproducibility and report uncertainty. Record exact revisions, commands, platform and actual outcomes. Unexecuted checks remain NOT_EXECUTED.
+
 ## First implementation milestone
 
 Run a mock benchmark with known pass/fail outcomes and reproducible scoring.
@@ -39,4 +47,4 @@ Local-first, model-independent, explicit permissions, bounded resources, recover
 
 ## Contributing
 
-Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately.
+Use focused pull requests with tests and documented limitations. Do not claim support without execution evidence. Licensing and contribution policies will be established separately. Public visibility is not a license grant. Report suspected vulnerabilities privately to maintainers; a dedicated disclosure channel is pending. Never commit credentials or private source.
