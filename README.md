@@ -4,7 +4,7 @@ Agent and harness evaluation for [Atto Studio](https://github.com/atto-studio), 
 
 ## Status
 
-> Status: local hardened mock-benchmark and evaluation harness with public/private fixture isolation and sealed receipts. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+> Status: local hardened mock-benchmark and evaluation harness with public/private fixture isolation and sealed receipts. Nothing is published; Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 ## Implementation status
 
@@ -40,14 +40,14 @@ cargo test --all-targets --all-features
 | Tests: `cargo test --all-targets --all-features` | VERIFIED (9 passed, 0 failed) |
 | `attoc --check` on `fixtures/tasks/fix-adder/public/src/input.atto` | NOT_EXECUTED standalone: module file has no `main()` entrypoint |
 | `attoc --check` on `fixtures/tasks/fix-adder/private/src/main.atto` | NOT_EXECUTED standalone: references `math.atto`, which is produced by the candidate at evaluation time |
-| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
-| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+| GitHub Actions CI on `ubuntu-latest` | VERIFIED (run 50699879218 passed for revision `deb7a782386129b06c5eaeb8313f7773eb1e305e`) |
+| Windows builds/tests | NOT_EXECUTED (no Windows runner configured) |
 
 ## Known limitations and non-claims
 
 - Mock-benchmark harness only: no live provider integration, no model API calls and no CLI are implemented.
 - Eval fixtures are not standalone compilable Atto programs; standalone compiler verification is NOT_EXECUTED.
-- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+- Linux CI passed on GitHub Actions; Windows and other non-host platforms are NOT_EXECUTED.
 
 
 ## Scope and ownership
