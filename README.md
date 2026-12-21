@@ -4,7 +4,51 @@ Agent and harness evaluation for [Atto Studio](https://github.com/atto-studio), 
 
 ## Status
 
-Design and bootstrap phase. The capabilities below are planned, not implemented or verified. No production release or passing CI is claimed.
+> Status: local hardened mock-benchmark and evaluation harness with public/private fixture isolation and sealed receipts. Nothing is published; remote CI and non-host platforms are NOT_EXECUTED.
+
+## Implementation status
+
+- Fixture loader splits tasks into `PublicTask` (the only value a runner sees) and hidden `PrivateChecks`; prompt rendering cannot access private data.
+- Caller-supplied deterministic runner closure produces candidate files and trace; the crate does not contact a model or execute untrusted code itself.
+- Scoring computes model quality and harness call correctness separately from executed private checks; candidate claims never count as passes.
+- SHA-256 sealed receipts over canonical JSON detect tampering; fixture-set digest covers private content.
+- `fixtures/tasks/fix-adder/{public,private}` fixtures exercised by tests.
+
+## Build and test
+
+Use a current stable Rust toolchain (verified with rustc/cargo 1.98.0):
+
+```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-targets --all-features
+```
+
+## Verification record
+
+- Date: 2026-12-20
+- Platform: macOS 26.6.2 arm64 (Apple Silicon)
+- Toolchain: rustc 1.98.0 (88d9e12ae 2026-08-18), cargo 1.98.0 (797e8a9bc 2026-08-05)
+- Implementation revision: `b4b120ba1246bb0ab6cd82fdd0722490057c9b6e` (this README status update is the following documentation-only commit)
+- Source audit: no `LICENSE` file added (licensing pending); `#![forbid(unsafe_code)]`; crate lints deny `clippy::all` and `missing_docs`; shell-interpolation greps clean; `src` has no `unwrap`/`expect` (test code uses `expect` only in tests).
+- Evidence labels: `VERIFIED` = command executed locally with the stated outcome; `FAILED` = executed and failed (none at final verification); `NOT_EXECUTED` = not run or not available.
+
+| Check | Outcome |
+| --- | --- |
+| Formatting: `cargo fmt --all -- --check` | VERIFIED (pass) |
+| Lints: `cargo clippy --all-targets --all-features -- -D warnings` | VERIFIED (pass) |
+| Tests: `cargo test --all-targets --all-features` | VERIFIED (9 passed, 0 failed) |
+| `attoc --check` on `fixtures/tasks/fix-adder/public/src/input.atto` | NOT_EXECUTED standalone: module file has no `main()` entrypoint |
+| `attoc --check` on `fixtures/tasks/fix-adder/private/src/main.atto` | NOT_EXECUTED standalone: references `math.atto`, which is produced by the candidate at evaluation time |
+| GitHub Actions CI on remote runners | NOT_EXECUTED (workflow added; no remote run observed at verification time) |
+| Linux and Windows builds/tests | NOT_EXECUTED (not run) |
+
+## Known limitations and non-claims
+
+- Mock-benchmark harness only: no live provider integration, no model API calls and no CLI are implemented.
+- Eval fixtures are not standalone compilable Atto programs; standalone compiler verification is NOT_EXECUTED.
+- Cross-platform and remote GitHub Actions CI are NOT_EXECUTED.
+
 
 ## Scope and ownership
 
