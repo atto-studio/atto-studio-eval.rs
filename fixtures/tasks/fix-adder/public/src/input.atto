@@ -1,0 +1,3 @@
+use namespace input;
+pub fnc one(): int { return 19; }
+pub fnc two(): int { return 23; }

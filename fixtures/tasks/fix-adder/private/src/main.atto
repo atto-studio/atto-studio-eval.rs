@@ -1,0 +1,6 @@
+use namespace main;
+import * as math from "./math.atto";
+import * as input from "./input.atto";
+pub fnc main(): int {
+  return math.add(input.one(), input.two());
+}
