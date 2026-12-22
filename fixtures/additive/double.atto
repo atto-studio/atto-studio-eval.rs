@@ -1,0 +1,3 @@
+use namespace double;
+pub fnc twice(value: int): int { return value * 2; }
+pub fnc zero(): int { return 0; }
