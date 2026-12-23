@@ -444,10 +444,20 @@ fn receipts_are_deterministic_verifiable_and_tamper_evident() {
 #[test]
 fn fixture_loader_rejects_unsafe_and_malformed_fixtures() {
     let root = temp_dir("invalid");
+    // The symlink case needs Unix symlink creation; on Windows the loader
+    // has no symlink to reject, so the case is not applicable there.
+    #[cfg(not(windows))]
     let cases = [
         "missing-private",
         "missing-prompt",
         "symlink",
+        "bad-checks",
+        "oversized",
+    ];
+    #[cfg(windows)]
+    let cases = [
+        "missing-private",
+        "missing-prompt",
         "bad-checks",
         "oversized",
     ];
