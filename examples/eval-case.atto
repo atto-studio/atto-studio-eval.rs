@@ -1,0 +1,29 @@
+// Illustrative sketch for atto-studio-eval.rs: how an evaluation case
+// could be declared in Atto. Design goal, not yet executable.
+
+define pub module eval as
+
+  define enum Grade as
+    Pass
+    Partial
+    Fail
+  end
+
+  // One eval case: an input document, the expected outcome, and the
+  // checker that grades it.
+  define class EvalCase as
+    string input: ""
+    string expected: ""
+  end
+
+  pub fnc grade(EvalCase c, string actual) -> Grade ::
+    if actual == c.expected then
+      return Grade.Pass
+    fi
+    if actual == "" then
+      return Grade.Fail
+    fi
+    return Grade.Partial
+  end
+
+end
